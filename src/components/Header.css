@@ -1,0 +1,17 @@
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 6rem;
+}
+
+h1#mainLogo {
+    font-family: "Inika", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+img#profileImage{
+    height: auto;
+    width: 40px;
+}
