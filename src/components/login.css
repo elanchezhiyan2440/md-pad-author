@@ -1,0 +1,58 @@
+h1 {
+    font-family: "Inika", serif;
+    font-weight: 400;
+}
+
+main {
+    margin-top: 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main>form { 
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+}
+
+.inputSection {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+}
+
+.inputSection>label {
+    margin: 0 0 10px 0;
+}
+
+.inputSection>input {
+    height: 25px;
+    margin: 0 0 10px 0;
+    padding: 10px;
+    font-size: 1.1rem;
+}
+
+.submitSection>input[type="submit"] {
+    cursor: pointer;
+    height: 40px;
+    width: 7.5rem;
+    color: white;
+    background-color: rgb(2, 2, 2);
+    border: none;
+}
+
+.submitSection>input[type="submit"]:hover{
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+
+.submitSection{
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+}
+
+.formLinks:hover{
+    text-decoration: underline;
+}

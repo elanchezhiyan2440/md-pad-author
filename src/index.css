@@ -21,4 +21,5 @@ a:focus-visible {
 body{
   background-color: var(--background-color);
   color: var(--font-color);
+      font-family: "Open Sans", sans-serif;
 }
