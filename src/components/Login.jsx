@@ -1,13 +1,13 @@
 import { useState } from "react";
-import "./login.css"
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router";
+import "./LoginForms.css"
 
 
 function LoginPage() {
 
     const [formData, setFormData] = useState({ email: "", password: "" });
     const [err, setError] = useState("");
-    // const navigate = useNavigate();
+    const [showError, setShowError] = useState(false);
 
     function handleChange(e) {
         setFormData((prev) => ({
@@ -21,7 +21,7 @@ function LoginPage() {
         setError("");
 
         try {
-            const res = await fetch("http:localhost:3001/user/login", {
+            const res = await fetch("http://localhost:3001/user/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData),
@@ -30,13 +30,14 @@ function LoginPage() {
             const data = await res.json();
             if (!res.ok) {
                 setError(data.error || "Invalid credentials");
+                setShowError(true);
+                console.error(err);
                 return;
             }
 
             localStorage.setItem("token", data.token);
-            // navigate("/");
         } catch (error) {
-            setError(error);
+            setError(error.message);
         }
 
     }
@@ -44,7 +45,7 @@ function LoginPage() {
     return (
         <main>
             <h1>Login to MDPad</h1>
-            <form action={handleSubmit} >
+            <form onSubmit={handleSubmit} >
                 
                 <div className="inputSection">
                     <label htmlFor="email">Email:</label>
@@ -52,15 +53,16 @@ function LoginPage() {
                 </div>
                 <div className="inputSection">
                     <label htmlFor="password">Password:</label>
-                    <input type="password" name="password" value={formData.password} onChange={handleChange} id="password required" />
+                    <input type="password" name="password" value={formData.password} onChange={handleChange} id="password" required />
                 </div>
                 <div className="submitSection">
                     <input type="submit" value="Sign in" />
-                    <a href="#" className="formLinks">Forgot password?</a>
+                    <Link to="/register" className="formLinks">Forgot password?</Link>
                 </div>
             </form>
+            {showError && <p className="ErrorMessage">Invalid Credentials. Please try again.</p>}
             <p>or</p>
-            <a href="#" className="formLinks">Register a new Account</a>
+            <Link to="/register" className="formLinks">Register a new Account</Link>
         </main>
     )
 }
