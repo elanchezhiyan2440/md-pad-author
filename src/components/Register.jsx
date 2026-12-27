@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 function Register() {
 
-    const [formData, setFormData] = useState({fullname:"",email:"",password:"",confirmPassword:""});
+    const [formData, setFormData] = useState({full_name:"",email:"", username:"", password:"",confirmPassword:""});
     const [error, setError] = useState("");
     const [showError, setShowError] = useState(false);
 
@@ -20,16 +20,21 @@ function Register() {
         setError("");
 
         try {
-            if(formData.password === formData.confirmPassword){
+            if(formData.password !== formData.confirmPassword){
                 setShowError(true);
                 return;
             }
 
+            const { confirmPassword, ...payload } = formData;
+
             const res = await fetch("http://localhost:3001/user/register",{
-                method:"POST"
+                method:"POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
             });
-        } catch (error) {
-            
+        } catch (err) {
+            setError(err.message);
+            console.log(error);
         }
     }
 
@@ -39,7 +44,11 @@ function Register() {
             <form onSubmit={handleSubmit}>
             <div className="inputSection">
                 <label htmlFor="fullname">Full Name</label>
-                <input type="text" name="fullname" id="" required onChange={handleChange} value={formData.fullname}/>
+                <input type="text" name="full_name" id="" required onChange={handleChange} value={formData.fullname}/>
+            </div>
+            <div className="inputSection">
+                <label htmlFor="username">Username</label>
+                <input type="text" name="username" id="" required onChange={handleChange} value={formData.username}/>
             </div>
             <div className="inputSection">
                 <label htmlFor="email">Email</label>

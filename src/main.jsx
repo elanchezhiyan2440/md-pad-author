@@ -3,10 +3,14 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import LoginPage from './components/Login.jsx'
 import Register from './components/Register.jsx'
+import Home from './components/Home.jsx'
 import './index.css'
-import App from './App.jsx'
 
 const router = createBrowserRouter([
+  {
+    path:"/",
+    element:<Home></Home>
+  },
   {
     path:"/login",
     element:<LoginPage></LoginPage>
